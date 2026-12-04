@@ -8,10 +8,10 @@
   <meta name="description" content="2026 동부동 자율방범대 송년의 밤 초대장. 행사 일정과 약도, 럭키드로우, 대원들의 활동 사진을 한눈에 확인하세요.">
   <title>2026 동부동 자율방범대 송년의 밤</title>
   <link rel="icon" href="logos/dongbu-patrol.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=countdown-and-partners">
+  <link rel="stylesheet" href="styles.css?v=staria-turntable">
   <script src="countdown.js?v=schedule-review" defer></script>
   <script src="patrol-route.js?v=patrol-continuous" defer></script>
-  <script src="motion.js?v=patrol-continuous" defer></script>
+  <script src="motion.js?v=staria-turntable" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -161,9 +161,16 @@
       </div>
     </section>
 
-    <div class="recap-transition" aria-hidden="true">
-      <span lang="en">A Year Together</span>
-    </div>
+    <figure class="recap-transition" id="staria" data-patrol-effect="turntable">
+      <div class="recap-stage">
+        <video width="896" height="504" poster="staria-patrol-poster.webp" preload="none" muted loop playsinline aria-label="파란 경광등을 켜고 회전하는 경산 자율방범 스타리아">
+          <source src="staria-patrol-blue-burst.mp4" type="video/mp4">
+        </video>
+        <img class="recap-poster" src="staria-patrol-poster.webp" width="896" height="504" loading="lazy" alt="경산 자율방범 스타리아">
+        <button class="recap-toggle" type="button" aria-label="순찰차 영상 재생" hidden>재생</button>
+      </div>
+      <figcaption class="recap-caption" lang="en">A Year Together</figcaption>
+    </figure>
 
     <section class="section activities" id="photos" aria-labelledby="photos-title">
       <div class="container photo-container">

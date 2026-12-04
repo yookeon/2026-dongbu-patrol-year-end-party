@@ -5,28 +5,44 @@
   const partnersCopy = partnersList.cloneNode(true);
   const dock = document.querySelector('#countdown-dock');
   const ending = document.querySelector('.thanks-message');
+  const turntable = document.querySelector('#staria');
+  const turntableVideo = turntable.querySelector('video');
+  const turntableToggle = turntable.querySelector('button');
   const effects = [...document.querySelectorAll('[data-patrol-effect]')];
   let activeEffect;
   let replayTimer;
   let updateFrame;
+  let turntablePausedByUser = false;
 
   partnersCopy.setAttribute('aria-hidden', 'true');
   partnersCopy.inert = true;
   partnersList.after(partnersCopy);
 
-  function syncPartners() {
+  function syncMotionPreference() {
     partners.classList.toggle('partners-animated', !preference.matches);
     partnersCopy.hidden = preference.matches;
+    turntableToggle.hidden = preference.matches;
+  }
+
+  function updateTurntableToggle() {
+    const label = turntableVideo.paused ? '재생' : '일시 정지';
+    turntableToggle.textContent = label;
+    turntableToggle.setAttribute('aria-label', `순찰차 영상 ${label}`);
   }
 
   function stop() {
     window.clearTimeout(replayTimer);
     if (!activeEffect) return;
+    if (activeEffect === turntable) turntableVideo.pause();
     activeEffect.classList.remove('patrol-playing');
     activeEffect = undefined;
   }
 
   function play(effect) {
+    if (effect === turntable) {
+      if (!turntablePausedByUser) turntableVideo.play().catch(updateTurntableToggle);
+      return;
+    }
     effect.classList.remove('patrol-playing');
     // Flush the previous animation so the same CSS sequence can replay.
     void effect.offsetWidth;
@@ -68,7 +84,9 @@
       const box = effect.getBoundingClientRect();
       const start = Math.max(0, box.top);
       const end = Math.min(bottom, box.bottom);
-      if (end - start < Math.min(52, box.height * 0.52)) continue;
+      const minimumVisible = effect === turntable ? box.height * 0.55 : Math.min(52, box.height * 0.52);
+      if (end - start < minimumVisible) continue;
+      if (effect === turntable) return effect;
       if (effect === ending && atEnd && box.bottom <= bottom) return effect;
       const distance = Math.abs((start + end) / 2 - focus);
       if (distance >= bestDistance) continue;
@@ -89,8 +107,15 @@
     if (updateFrame === undefined) updateFrame = window.requestAnimationFrame(refresh);
   }
 
+  turntableToggle.addEventListener('click', () => {
+    turntablePausedByUser = !turntableVideo.paused;
+    if (turntablePausedByUser) turntableVideo.pause();
+    else selectEffect(turntable);
+  });
+  turntableVideo.addEventListener('play', updateTurntableToggle);
+  turntableVideo.addEventListener('pause', updateTurntableToggle);
   preference.addEventListener('change', () => {
-    syncPartners();
+    syncMotionPreference();
     if (preference.matches) stop();
     requestRefresh();
   });
@@ -102,6 +127,6 @@
     else requestRefresh();
   });
 
-  syncPartners();
+  syncMotionPreference();
   requestRefresh();
 })();
