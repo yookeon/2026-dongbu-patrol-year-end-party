@@ -7,27 +7,18 @@
   const ending = document.querySelector('.thanks-message');
   const turntable = document.querySelector('#staria');
   const turntableVideo = turntable.querySelector('video');
-  const turntableToggle = turntable.querySelector('button');
   const effects = [...document.querySelectorAll('[data-patrol-effect]')];
   let activeEffect;
   let replayTimer;
   let updateFrame;
-  let turntablePausedByUser = false;
 
   partnersCopy.setAttribute('aria-hidden', 'true');
   partnersCopy.inert = true;
   partnersList.after(partnersCopy);
 
-  function syncMotionPreference() {
+  function syncPartners() {
     partners.classList.toggle('partners-animated', !preference.matches);
     partnersCopy.hidden = preference.matches;
-    turntableToggle.hidden = preference.matches;
-  }
-
-  function updateTurntableToggle() {
-    const label = turntableVideo.paused ? '재생' : '일시 정지';
-    turntableToggle.textContent = label;
-    turntableToggle.setAttribute('aria-label', `순찰차 영상 ${label}`);
   }
 
   function stop() {
@@ -40,7 +31,7 @@
 
   function play(effect) {
     if (effect === turntable) {
-      if (!turntablePausedByUser) turntableVideo.play().catch(updateTurntableToggle);
+      turntableVideo.play().catch(() => {});
       return;
     }
     effect.classList.remove('patrol-playing');
@@ -107,15 +98,8 @@
     if (updateFrame === undefined) updateFrame = window.requestAnimationFrame(refresh);
   }
 
-  turntableToggle.addEventListener('click', () => {
-    turntablePausedByUser = !turntableVideo.paused;
-    if (turntablePausedByUser) turntableVideo.pause();
-    else selectEffect(turntable);
-  });
-  turntableVideo.addEventListener('play', updateTurntableToggle);
-  turntableVideo.addEventListener('pause', updateTurntableToggle);
   preference.addEventListener('change', () => {
-    syncMotionPreference();
+    syncPartners();
     if (preference.matches) stop();
     requestRefresh();
   });
@@ -127,6 +111,6 @@
     else requestRefresh();
   });
 
-  syncMotionPreference();
+  syncPartners();
   requestRefresh();
 })();
