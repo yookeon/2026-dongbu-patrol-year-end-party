@@ -797,6 +797,18 @@ img { display: block; max-width: 100%; }
 
 @keyframes partners-flow { to { transform: translateX(-50%); } }
 
+.page-views {
+  display: flex;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.page-views a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .has-countdown-dock { padding-bottom: calc(4.3rem + env(safe-area-inset-bottom)); }
 
 .countdown-dock {
