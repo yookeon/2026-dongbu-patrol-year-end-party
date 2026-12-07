@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101d2d">
+  <title>초대장 조회 통계 · 2026 동부동 자율방범대 송년의 밤</title>
+  <link rel="icon" href="logos/dongbu-patrol.webp" type="image/webp">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; color: #152334; background: #f8f7f3;
+      font: 1rem/1.55 "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+    }
+    h1, h2, p, dl, dd { margin: 0; }
+    .wrap { width: min(42rem, calc(100% - 2.75rem)); margin-inline: auto; }
+    header { background: #101d2d; color: #faf7ee; }
+    header .wrap { padding-block: clamp(2rem, 6vw, 4rem) 2rem; }
+    .event { color: #f4cf88; font-size: .94rem; font-weight: 650; }
+    h1 { margin-block: .4rem 2.3rem; font-size: clamp(1.8rem, 6vw, 2.7rem); line-height: 1.2; }
+    dl { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.4rem 1rem; }
+    .total { grid-column: 1 / -1; border-bottom: 1px solid #47515d; padding-bottom: 1.3rem; }
+    dt { font-size: .95rem; color: #e4e7ed; }
+    dd { line-height: 1.25; font-size: clamp(1.45rem, 5vw, 1.95rem); font-weight: 750; font-variant-numeric: tabular-nums; }
+    .total dd { font-size: clamp(2.9rem, 10vw, 4.2rem); color: #f4cf88; }
+    dd small { margin-left: .22em; font-size: .95rem; }
+    main { padding-block: 1.8rem 3rem; }
+    h2 { margin-bottom: .85rem; font-size: 1.35rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: .65rem 0; text-align: start; border-bottom: 1px solid #d9dcd9; }
+    th { font-size: .9rem; color: #526070; border-top: 1px solid #9da5a9; }
+    th:last-child, td:last-child { text-align: end; }
+    .updated, .note, .status { font-size: .94rem; color: #485665; }
+    .updated { margin-top: 1.4rem; }
+    .note, .status { margin-top: .35rem; }
+    nav { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: 1rem; }
+    a { display: inline-flex; align-items: center; min-height: 44px; color: #243e57; text-underline-offset: .22em; }
+    a:focus-visible { outline: 3px solid #2c75be; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="event">2026 동부동 자율방범대 송년의 밤</p>
+      <h1>초대장 조회 통계</h1>
+      <dl>
+        <div class="total"><dt>누적 조회수</dt><dd><span id="total">—</span><small>회</small></dd></div>
+        <div><dt>최근 7일</dt><dd><span id="weekly">—</span><small>회</small></dd></div>
+        <div><dt>최근 한 달</dt><dd><span id="monthly">—</span><small>회</small></dd></div>
+      </dl>
+    </div>
+  </header>
+  <main class="wrap">
+    <h2 id="daily-heading">날짜별 조회수</h2>
+    <table aria-labelledby="daily-heading">
+      <thead><tr><th scope="col">집계일</th><th scope="col">조회수</th></tr></thead>
+      <tbody id="daily"></tbody>
+    </table>
+    <p class="updated">통계 반영 시각 <time id="updated"></time> (한국 시간)</p>
+    <p class="status" id="status" role="status"></p>
+    <p class="note">같은 사람이 초대장을 여러 번 열면 조회수가 늘어날 수 있어요.</p>
+    <noscript>통계를 보려면 자바스크립트를 켜 주세요.</noscript>
+    <nav aria-label="관련 링크">
+      <a href="index.html">초대장 보기</a>
+      <a href="https://hits.sh/yookeon.github.io/2026-dongbu-patrol-year-end-party/" lang="ko">Hits 원본 통계 보기</a>
+    </nav>
+  </main>
+  <script type="application/json" id="initial-stats">
+    {"updatedAt":"2026-12-07T13:08:30Z","total":2,"weekly":2,"monthly":2,"days":[{"day":"2026-12-07","value":2}]}
+  </script>
+  <script>
+    const reference = JSON.parse(document.getElementById('initial-stats').textContent);
+    const number = new Intl.NumberFormat('ko-KR');
+    const dayLabel = new Intl.DateTimeFormat('ko-KR', {
+      year: 'numeric', month: 'long', day: 'numeric', weekday: 'short', timeZone: 'UTC'
+    });
+    const timeLabel = new Intl.DateTimeFormat('ko-KR', {
+      year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'Asia/Seoul'
+    });
+
+    function render(stats) {
+      const rows = document.createDocumentFragment();
+      for (const { day, value } of [...stats.days].sort((a, b) => b.day.localeCompare(a.day))) {
+        const row = document.createElement('tr');
+        row.insertCell().textContent = dayLabel.format(new Date(day + 'T00:00:00Z'));
+        row.insertCell().textContent = number.format(value) + '회';
+        rows.append(row);
+      }
+      if (!stats.days.length) {
+        const row = document.createElement('tr');
+        const cell = row.insertCell();
+        cell.colSpan = 2;
+        cell.textContent = '아직 기록된 조회가 없어요.';
+        rows.append(row);
+      }
+      document.getElementById('daily').replaceChildren(rows);
+      for (const key of ['total', 'weekly', 'monthly']) {
+        document.getElementById(key).textContent = number.format(stats[key]);
+      }
+      const updated = document.getElementById('updated');
+      updated.dateTime = stats.updatedAt;
+      updated.textContent = timeLabel.format(new Date(stats.updatedAt));
+    }
+
+    async function loadLatest() {
+      const status = document.getElementById('status');
+      try {
+        const response = await fetch('https://raw.githubusercontent.com/yookeon/2026-dongbu-patrol-year-end-party/stats-data/stats.json', {
+          credentials: 'omit', referrerPolicy: 'no-referrer'
+        });
+        if (!response.ok) throw new Error('stats unavailable');
+        const stats = await response.json();
+        if (Date.parse(stats.updatedAt) >= Date.parse(reference.updatedAt)) render(stats);
+        status.textContent = '약 한 시간 간격으로 새 집계를 확인해요.';
+      } catch {
+        status.textContent = '저장된 통계를 표시했어요. 최신 수치는 Hits 원본에서 확인할 수 있어요.';
+      }
+    }
+
+    render(reference);
+    if (location.hostname === 'yookeon.github.io') loadLatest();
+  </script>
+</body>
+</html>
