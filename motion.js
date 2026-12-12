@@ -1,116 +1,172 @@
 (() => {
   const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let reduced = preference.matches;
+  const canObserve = 'IntersectionObserver' in window;
   const partners = document.querySelector('.partners');
-  const partnersList = partners.querySelector('.partners-list');
-  const partnersCopy = partnersList.cloneNode(true);
+  const list = partners.querySelector('.partners-list');
   const dock = document.querySelector('#countdown-dock');
-  const ending = document.querySelector('.thanks-message');
-  const turntable = document.querySelector('#staria');
-  const turntableVideo = turntable.querySelector('video');
-  const effects = [...document.querySelectorAll('[data-patrol-effect]')];
-  let activeEffect;
-  let replayTimer;
-  let updateFrame;
+  const video = document.querySelector('#staria video');
+  const effects = document.querySelectorAll('[data-patrol-effect]');
+  const replayDelay = 5300;
+  let nearFooter = !canObserve;
+  let footerVisible = !canObserve;
+  let copy;
 
-  partnersCopy.setAttribute('aria-hidden', 'true');
-  partnersCopy.inert = true;
-  partnersList.after(partnersCopy);
-
+  // Cloning an image list can trigger downloads even with loading="lazy".
+  // Prepare the second strip just before it enters the viewport.
   function syncPartners() {
-    partners.classList.toggle('partners-animated', !preference.matches);
-    partnersCopy.hidden = preference.matches;
-  }
-
-  function stop() {
-    window.clearTimeout(replayTimer);
-    if (!activeEffect) return;
-    if (activeEffect === turntable) turntableVideo.pause();
-    activeEffect.classList.remove('patrol-playing');
-    activeEffect = undefined;
-  }
-
-  function play(effect) {
-    if (effect === turntable) {
-      turntableVideo.play().catch(() => {});
-      return;
+    const enabled = !reduced;
+    if (enabled && (nearFooter || footerVisible) && !copy) {
+      copy = list.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      list.after(copy);
     }
-    effect.classList.remove('patrol-playing');
-    // Flush the previous animation so the same CSS sequence can replay.
-    void effect.offsetWidth;
-    effect.classList.add('patrol-playing');
-    const hasOtherPhoto = Boolean(nextPhotoInRow(effect));
-    const interval = hasOtherPhoto ? 2650 : 5300;
-    replayTimer = window.setTimeout(() => {
-      const next = nextPhotoInRow(effect);
-      if (next) selectEffect(next);
-      else play(effect);
-    }, interval);
+    if (copy) copy.hidden = !enabled;
+    partners.classList.toggle('partners-animated', enabled);
+    partners.classList.toggle('partners-running', enabled && footerVisible && !document.hidden);
   }
 
-  function onSamePhotoRow(first, second) {
-    if (first?.dataset.patrolEffect !== 'photo' || second?.dataset.patrolEffect !== 'photo') return false;
-    return Math.abs(first.getBoundingClientRect().top - second.getBoundingClientRect().top) <= 2;
+  if (canObserve) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      nearFooter = true;
+      observer.disconnect();
+      syncPartners();
+    }, { rootMargin: '800px 0px' }).observe(partners);
+    new IntersectionObserver(entries => {
+      footerVisible = entries.at(-1).isIntersecting;
+      syncPartners();
+    }).observe(partners);
   }
 
-  function nextPhotoInRow(effect) {
-    if (effect.dataset.patrolEffect !== 'photo') return undefined;
-    const row = effects.filter((other) => onSamePhotoRow(effect, other));
-    return row.length > 1 ? row[(row.indexOf(effect) + 1) % row.length] : undefined;
-  }
+  let rows = [];
+  let activeRow;
+  let current;
+  let replayTimer;
+  let replayFrame;
+  let refreshFrame;
+  let needsLayout = true;
 
-  function selectEffect(effect) {
-    stop();
-    activeEffect = effect;
-    if (effect) play(effect);
-  }
-
-  function mostVisibleEffect() {
-    const bottom = window.innerHeight - (dock.classList.contains('is-visible') ? dock.offsetHeight : 0);
-    const focus = bottom * 0.54;
-    const atEnd = document.documentElement.scrollHeight - window.scrollY - window.innerHeight < 24;
-    let best;
-    let bestDistance = Infinity;
-
+  // Cache document coordinates, grouping adjacent photos on the same line.
+  // Scroll updates only compare numbers and never remeasure each photo.
+  function measureRows() {
+    rows = [];
+    const scroll = window.scrollY;
     for (const effect of effects) {
+      const kind = effect.dataset.patrolEffect;
       const box = effect.getBoundingClientRect();
-      const start = Math.max(0, box.top);
-      const end = Math.min(bottom, box.bottom);
-      const minimumVisible = effect === turntable ? box.height * 0.55 : Math.min(52, box.height * 0.52);
-      if (end - start < minimumVisible) continue;
-      if (effect === turntable) return effect;
-      if (effect === ending && atEnd && box.bottom <= bottom) return effect;
-      const distance = Math.abs((start + end) / 2 - focus);
-      if (distance >= bestDistance) continue;
-      best = effect;
-      bestDistance = distance;
+      const top = scroll + box.top;
+      const last = rows.at(-1);
+      if (kind === 'photo' && last?.kind === kind && Math.abs(last.top - top) <= 2) {
+        last.items.push(effect);
+        continue;
+      }
+      const minimum = kind === 'turntable' ? box.height * 0.55 : Math.min(52, box.height * 0.52);
+      rows.push({ kind, items: [effect], top, bottom: scroll + box.bottom, minimum });
+    }
+    needsLayout = false;
+  }
+
+  function focusedRow() {
+    const top = window.scrollY;
+    const height = window.innerHeight;
+    const bottom = top + height - (dock.classList.contains('is-visible') ? dock.offsetHeight : 0);
+    const focus = top + (bottom - top) * 0.54;
+    const atEnd = document.documentElement.scrollHeight - top - height < 24;
+    let best;
+    let distance = Infinity;
+    for (const row of rows) {
+      if (row.top >= bottom) break;
+      if (row.bottom <= top) continue;
+      const start = Math.max(top, row.top);
+      const end = Math.min(bottom, row.bottom);
+      if (end - start < row.minimum) continue;
+      if (row.kind === 'turntable' || (row.kind === 'ending' && atEnd && row.bottom <= bottom)) return row;
+      const offset = Math.abs((start + end) / 2 - focus);
+      if (offset < distance) {
+        best = row;
+        distance = offset;
+      }
     }
     return best;
   }
 
+  function stop() {
+    clearTimeout(replayTimer);
+    cancelAnimationFrame(replayFrame);
+    if (activeRow?.kind === 'turntable') video.pause();
+    current?.classList.remove('patrol-playing');
+    activeRow = undefined;
+    current = undefined;
+  }
+
+  function play(index = 0) {
+    current = activeRow.items[index];
+    if (activeRow.kind === 'turntable') {
+      video.play().catch(() => {}); // The poster remains available if autoplay is blocked.
+      return;
+    }
+    current.classList.add('patrol-playing');
+    const multiple = activeRow.items.length > 1;
+    replayTimer = setTimeout(() => {
+      current.classList.remove('patrol-playing');
+      const items = activeRow.items;
+      if (items.length > 1) play((items.indexOf(current) + 1) % items.length);
+      else {
+        // Separate the two style changes without forcing synchronous layout.
+        replayFrame = requestAnimationFrame(() => {
+          replayFrame = requestAnimationFrame(() => play());
+        });
+      }
+    }, multiple ? replayDelay / 2 : replayDelay);
+  }
+
   function refresh() {
-    updateFrame = undefined;
-    const next = preference.matches || document.hidden ? undefined : mostVisibleEffect();
-    if (next === activeEffect || onSamePhotoRow(next, activeEffect)) return;
-    selectEffect(next);
+    refreshFrame = undefined;
+    if (reduced || document.hidden) return;
+    if (needsLayout) measureRows();
+    const row = focusedRow();
+    if (row === activeRow) return;
+    if (row?.items.includes(current)) {
+      activeRow = row;
+      return;
+    }
+    stop();
+    activeRow = row;
+    if (row) play();
   }
 
   function requestRefresh() {
-    if (updateFrame === undefined) updateFrame = window.requestAnimationFrame(refresh);
+    if (!reduced && !document.hidden && refreshFrame === undefined) {
+      refreshFrame = requestAnimationFrame(refresh);
+    }
   }
 
-  preference.addEventListener('change', () => {
-    syncPartners();
-    if (preference.matches) stop();
+  function layoutChanged() {
+    needsLayout = true;
     requestRefresh();
-  });
-  window.addEventListener('scroll', requestRefresh, { passive: true });
-  window.addEventListener('resize', requestRefresh);
-  window.addEventListener('load', requestRefresh, { once: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop();
-    else requestRefresh();
-  });
+  }
 
-  syncPartners();
-  requestRefresh();
+  function syncPlayback() {
+    syncPartners();
+    if (reduced || document.hidden) stop();
+    else layoutChanged();
+  }
+
+  if ('ResizeObserver' in window) {
+    const layout = new ResizeObserver(layoutChanged);
+    for (const element of document.querySelectorAll('.hero, main > *, .photo-grid, .photo-highlights, #countdown-dock')) {
+      layout.observe(element);
+    }
+  }
+  window.addEventListener('scroll', requestRefresh, { passive: true });
+  window.addEventListener('resize', layoutChanged);
+  window.addEventListener('load', layoutChanged, { once: true });
+  document.addEventListener('visibilitychange', syncPlayback);
+  preference.addEventListener('change', event => {
+    reduced = event.matches;
+    syncPlayback();
+  });
+  syncPlayback();
 })();

@@ -20,7 +20,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
-h1, h2, h3, p, figure { margin: 0; }
+h1, h2, p, figure { margin: 0; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
@@ -67,6 +67,7 @@ img { display: block; max-width: 100%; }
 
 .hero-visual {
   position: absolute;
+  container-type: size;
   z-index: -1;
   inset: 0;
   display: block;
@@ -83,6 +84,7 @@ img { display: block; max-width: 100%; }
 .hero-visual::before {
   content: "";
   position: absolute;
+  inset: 0 auto auto 0;
   width: clamp(8rem, 24vw, 22rem);
   aspect-ratio: 1.2;
   border-radius: 50%;
@@ -226,7 +228,7 @@ img { display: block; max-width: 100%; }
 
 .hero-actions .hero-directions-link:hover { border-color: var(--accent); color: var(--accent); }
 
-.countdown, .event-started {
+.countdown, .event-status {
   width: min(100%, 36rem);
   border-top: 1px solid #faf7ee5c;
   margin-top: clamp(1.15rem, 2.8vw, 2rem);
@@ -268,7 +270,7 @@ img { display: block; max-width: 100%; }
 
 .timer-cell:first-child b { color: var(--accent); }
 
-.event-started { color: var(--accent); font-size: 1.3rem; font-weight: 750; }
+.event-status { color: var(--accent); font-size: 1.3rem; font-weight: 750; }
 
 .section { padding-block: clamp(3.25rem, 8vw, 6.5rem); scroll-margin-top: 1.5rem; }
 
@@ -452,11 +454,7 @@ img { display: block; max-width: 100%; }
   background: #e1e8df;
 }
 
-.map-view img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
+.map-view img { width: 100%; height: auto; }
 
 .patrol-map { position: relative; }
 
@@ -506,12 +504,13 @@ img { display: block; max-width: 100%; }
 .map-view figcaption a { text-underline-offset: 0.15em; }
 
 .lucky-draw {
+  --draw-background: url("photos/116367.webp");
   color: var(--light);
   background-color: var(--ink);
   background-image:
     linear-gradient(90deg, #101d2df7 0%, #101d2de8 38%, #101d2d90 76%, #101d2dba 100%),
     linear-gradient(0deg, #101d2df2 0%, #101d2d38 58%, #101d2db8 100%),
-    url("photos/116367.webp");
+    var(--draw-background);
   background-size: cover;
   background-position: center 44%;
 }
@@ -646,9 +645,10 @@ img { display: block; max-width: 100%; }
 }
 .photo-highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .photo-highlight:first-child { grid-column: 1 / -1; }
-.photo-grid .photo img { aspect-ratio: 4 / 3; object-fit: contain; background: #e9e6dc; }
+.photo-grid .photo img { object-fit: contain; background: #e9e6dc; }
+/* Let full-width photos reserve their intrinsic size before lazy loading. */
+.photo-grid .photo:not(.photo-wide) img { aspect-ratio: 4 / 3; }
 .photo-wide { grid-column: 1 / -1; }
-.photo-grid .photo-wide img { aspect-ratio: auto; }
 .photo-grid .photo-close-up img {
   aspect-ratio: 16 / 11;
   object-fit: cover;
@@ -790,8 +790,10 @@ img { display: block; max-width: 100%; }
 .partners-animated .partners-track {
   display: flex;
   inline-size: max-content;
-  animation: partners-flow 144s linear infinite;
+  animation: partners-flow 144s linear infinite paused;
 }
+
+.partners-running .partners-track:not(:focus-within) { animation-play-state: running; }
 
 .partners-animated .partners-list {
   flex: none;
@@ -803,7 +805,6 @@ img { display: block; max-width: 100%; }
 }
 
 .partners-animated .partners-list li { flex: 0 0 var(--partner-cell); min-inline-size: 0; }
-.partners-animated .partners-track:focus-within { animation-play-state: paused; }
 
 @keyframes partners-flow { to { transform: translateX(-50%); } }
 
@@ -907,14 +908,15 @@ img { display: block; max-width: 100%; }
   .hero h1 strong { font-size: min(19vw, clamp(3.78rem, 15vw, 6.7rem)); }
   .event-date { gap: 0.2rem 0.7rem; }
   .date-primary { font-size: clamp(1.95rem, 7vw, 2.8rem); }
-  .countdown, .event-started { margin-top: 1.12rem; }
+  .countdown, .event-status { margin-top: 1.12rem; }
+  .lucky-draw { --draw-background: url("photos/600/116367.webp"); }
   .schedule-layout, .location-card, .draw-layout { grid-template-columns: 1fr; }
   .section.location { --location-top: 1.95rem; }
   .location-card { gap: 1.5rem; }
   .location-copy { padding-right: 1.25rem; }
   .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .photo-grid > .photo:last-child { grid-column: 1 / -1; }
-  .photo-grid > .photo:last-child img { aspect-ratio: auto; }
+  .photo-grid > .photo:last-child img { aspect-ratio: auto 16 / 9; }
   .draw-layout { padding-bottom: 0.75rem; }
   .draw-ticket { width: min(90%, 27rem); }
   .dock-inner {
@@ -959,9 +961,10 @@ img { display: block; max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .patrol-light-red, .patrol-light-blue,
-  .patrol-halo-red, .patrol-halo-blue { animation: patrol-beacon-alternate var(--patrol-beacon-period) ease-in-out infinite; }
-  .patrol-light-blue, .patrol-halo-blue { animation-delay: calc(var(--patrol-beacon-period) * -0.5); }
+  .patrol-active :is(.patrol-light-red, .patrol-light-blue, .patrol-halo-red, .patrol-halo-blue) {
+    animation: patrol-beacon-alternate var(--patrol-beacon-period) ease-in-out infinite;
+  }
+  .patrol-active :is(.patrol-light-blue, .patrol-halo-blue) { animation-delay: calc(var(--patrol-beacon-period) * -0.5); }
   .hero.patrol-playing .hero-visual::before { animation: patrol-cover-light 2.05s ease-in-out both; }
   .patrol-playing .draw-ticket { animation: draw-ticket-turn 730ms cubic-bezier(0.2, 0.75, 0.25, 1) backwards; }
   .patrol-playing .draw-stamp { animation: draw-stamp-in 420ms 640ms cubic-bezier(0.38, 1.45, 0.66, 1) both; }
@@ -994,10 +997,10 @@ img { display: block; max-width: 100%; }
 }
 
 @keyframes patrol-cover-light {
-  0% { left: 30%; top: 72%; opacity: 0; }
-  26% { left: 48%; top: 58%; opacity: 0.8; }
-  57% { left: 68%; top: 43%; opacity: 1; }
-  100% { left: 90%; top: 16%; opacity: 0; }
+  0% { transform: translate(-50%, -50%) translate(30cqw, 72cqh); opacity: 0; }
+  26% { transform: translate(-50%, -50%) translate(48cqw, 58cqh); opacity: 0.8; }
+  57% { transform: translate(-50%, -50%) translate(68cqw, 43cqh); opacity: 1; }
+  100% { transform: translate(-50%, -50%) translate(90cqw, 16cqh); opacity: 0; }
 }
 
 @keyframes patrol-pin-in {

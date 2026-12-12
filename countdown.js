@@ -1,92 +1,107 @@
-const eventDate = document.querySelector('.event-date');
-const eventTime = new Date(eventDate.dateTime).getTime();
-const thanksTime = Date.parse(eventDate.dataset.thanksAt);
-const countdown = document.querySelector('#countdown');
-const eventStarted = document.querySelector('#event-started');
-const eventThanks = document.querySelector('#event-thanks');
-const dock = document.querySelector('#countdown-dock');
-const hero = document.querySelector('.hero');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const digitsByUnit = ['days', 'hours', 'minutes', 'seconds']
-  .map((unit) => document.querySelectorAll(`[data-time="${unit}"]`));
-let countdownTimer;
-let dockFrame;
+(() => {
+  // The two ISO timestamps in the invitation include the Korean UTC offset.
+  const eventDate = document.querySelector('.event-date');
+  const startsAt = Date.parse(eventDate.dateTime);
+  const thanksAt = Date.parse(eventDate.dataset.thanksAt);
+  const countdown = document.querySelector('#countdown');
+  const started = document.querySelector('#event-started');
+  const thanks = document.querySelector('#event-thanks');
+  const dock = document.querySelector('#countdown-dock');
+  const hero = document.querySelector('.hero');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const digits = ['days', 'hours', 'minutes', 'seconds'].map(unit =>
+    document.querySelectorAll(`[data-time="${unit}"]`)
+  );
+  let heroPassed = false;
+  let timer;
+  let currentPanel;
 
-function updateDock() {
-  dockFrame = undefined;
-  const heroPassed = hero.getBoundingClientRect().bottom <= 0;
-  const dockVisible = heroPassed && !countdown.hidden;
-  if (dockVisible) dock.hidden = false;
-  dock.classList.toggle('is-visible', dockVisible);
-  dock.inert = !dockVisible;
-  document.body.classList.toggle('has-countdown-dock', dockVisible);
-}
+  // Keep the two secondary labels in step with the cover.
+  const day = eventDate.querySelector('.date-primary').textContent;
+  const time = eventDate.querySelector('.date-secondary strong').textContent;
+  dock.querySelector('.dock-date').textContent = `${day} ${time}`;
+  const ticketDate = document.querySelector('.draw-ticket-stub span');
+  if (ticketDate) ticketDate.textContent = eventDate.dateTime.slice(5, 10).replace('-', '.');
 
-function requestDockUpdate() {
-  if (dockFrame === undefined) dockFrame = window.requestAnimationFrame(updateDock);
-}
-
-window.addEventListener('scroll', requestDockUpdate, { passive: true });
-window.addEventListener('resize', requestDockUpdate);
-window.addEventListener('load', requestDockUpdate, { once: true });
-if ('ResizeObserver' in window) {
-  new ResizeObserver(() => {
-    if (!dock.hidden) document.body.style.setProperty('--dock-height', dock.offsetHeight + 'px');
-  }).observe(dock);
-}
-requestDockUpdate();
-
-function updateCountdown() {
-  window.clearTimeout(countdownTimer);
-  const now = Date.now();
-
-  if (now >= eventTime) {
-    const showThanks = now >= thanksTime;
-    countdown.hidden = true;
-    eventStarted.hidden = showThanks;
-    eventThanks.hidden = !showThanks;
-    requestDockUpdate();
-    if (now < thanksTime) countdownTimer = window.setTimeout(updateCountdown, thanksTime - now);
-    return;
+  function syncDock() {
+    const visible = heroPassed && !countdown.hidden;
+    if (visible === dock.classList.contains('is-visible')) return;
+    if (visible) dock.hidden = false;
+    dock.inert = !visible;
+    dock.classList.toggle('is-visible', visible);
+    document.body.classList.toggle('has-countdown-dock', visible);
   }
 
-  const remaining = Math.ceil((eventTime - now) / 1000);
-  const values = [
-    Math.floor(remaining / 86400),
-    Math.floor((remaining % 86400) / 3600),
-    Math.floor((remaining % 3600) / 60),
-    remaining % 60,
-  ];
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      const last = entries.at(-1);
+      heroPassed = !last.isIntersecting && last.boundingClientRect.bottom <= 0;
+      syncDock();
+    }).observe(hero);
+  } else {
+    const checkHero = () => {
+      heroPassed = hero.getBoundingClientRect().bottom <= 0;
+      syncDock();
+    };
+    window.addEventListener('scroll', checkHero, { passive: true });
+    window.addEventListener('resize', checkHero);
+    checkHero();
+  }
 
-  digitsByUnit.forEach((digits, index) => {
-    const value = String(values[index]).padStart(2, '0');
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      if (!dock.hidden) document.body.style.setProperty('--dock-height', dock.offsetHeight + 'px');
+    }).observe(dock);
+  }
 
-    for (const digit of digits) {
-      if (digit.textContent === value) continue;
-      digit.textContent = value;
-
-      if (!countdown.hidden && !reducedMotion.matches && digit.animate && !digit.closest('[hidden], [inert]')) {
-        digit.animate(
-          [{ transform: 'translateY(0.25em)', opacity: 0.52 }, { transform: 'translateY(0)', opacity: 1 }],
-          { duration: 260, easing: 'cubic-bezier(0.2, 0.75, 0.35, 1)' },
-        );
+  function renderDigits(seconds) {
+    const values = [
+      Math.floor(seconds / 86400),
+      Math.floor(seconds / 3600) % 24,
+      Math.floor(seconds / 60) % 60,
+      seconds % 60,
+    ];
+    const animate = !countdown.hidden && !reducedMotion.matches;
+    digits.forEach((cells, index) => {
+      const value = String(values[index]).padStart(2, '0');
+      for (const cell of cells) {
+        if (cell.textContent === value) continue;
+        cell.textContent = value;
+        if (animate && (heroPassed ? dock : countdown).contains(cell)) {
+          cell.animate?.(
+            [{ transform: 'translateY(0.25em)', opacity: 0.52 }, { transform: 'translateY(0)', opacity: 1 }],
+            { duration: 260, easing: 'cubic-bezier(0.2, 0.75, 0.35, 1)' },
+          );
+        }
       }
-    }
-  });
-
-  if (countdown.hidden) {
-    eventStarted.hidden = true;
-    eventThanks.hidden = true;
-    countdown.hidden = false;
-    requestDockUpdate();
+    });
   }
-  countdownTimer = window.setTimeout(updateCountdown, Math.max(1, (eventTime - Date.now()) % 1000 || 1000));
-}
 
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) updateCountdown();
-});
-window.addEventListener('pageshow', (event) => {
-  if (event.persisted) updateCountdown();
-});
-updateCountdown();
+  function update() {
+    clearTimeout(timer);
+    if (document.hidden) return;
+    const now = Date.now();
+    const remaining = startsAt - now;
+    let panel = thanks;
+    if (remaining > 0) {
+      panel = countdown;
+      renderDigits(Math.ceil(remaining / 1000));
+      timer = setTimeout(update, remaining % 1000 || 1000);
+    } else if (now < thanksAt) {
+      panel = started;
+      timer = setTimeout(update, thanksAt - now);
+    }
+    if (panel !== currentPanel) {
+      if (currentPanel) currentPanel.hidden = true;
+      panel.hidden = false;
+      currentPanel = panel;
+      syncDock();
+    }
+  }
+
+  document.addEventListener('visibilitychange', update);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) update();
+  });
+  update();
+})();

@@ -17,11 +17,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="남색 바탕에 금빛 리본을 넣은 2026 동부동 자율방범대 송년의 밤 초대장">
-  <link rel="icon" href="logos/dongbu-patrol.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=daily-views">
-  <script src="countdown.js?v=thanks-20261223" defer></script>
-  <script src="patrol-route.js?v=patrol-continuous" defer></script>
-  <script src="motion.js?v=staria-caption" defer></script>
+  <link rel="icon" href="logos/dongbu-patrol-icon.webp" type="image/webp">
+  <link rel="stylesheet" href="styles.css?v=mobile-20261213">
+  <script src="countdown.js?v=mobile-20261213" defer></script>
+  <script src="patrol-route.js?v=mobile-20261213" defer></script>
+  <script src="motion.js?v=mobile-20261213" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문 바로가기</a>
@@ -33,7 +33,7 @@
     <div class="container hero-inner">
       <nav class="site-nav" aria-label="페이지 메뉴">
         <a class="wordmark" href="#top">
-          <img src="logos/dongbu-patrol.webp" width="360" height="360" alt="">
+          <img src="logos/dongbu-patrol-icon.webp" width="128" height="128" alt="">
           동부동 자율방범대
         </a>
         <div class="nav-links">
@@ -61,14 +61,14 @@
         <div class="countdown" id="countdown" hidden>
           <p class="timer-label" id="timer-label">송년회까지 남은 시간</p>
           <div class="timer" role="timer" aria-labelledby="timer-label" aria-live="off">
-            <span class="timer-cell"><span class="timer-value"><b id="days" data-time="days">00</b></span><span class="timer-unit">일</span></span>
-            <span class="timer-cell"><span class="timer-value"><b id="hours" data-time="hours">00</b></span><span class="timer-unit">시간</span></span>
-            <span class="timer-cell"><span class="timer-value"><b id="minutes" data-time="minutes">00</b></span><span class="timer-unit">분</span></span>
-            <span class="timer-cell"><span class="timer-value"><b id="seconds" data-time="seconds">00</b></span><span class="timer-unit">초</span></span>
+            <span class="timer-cell"><span class="timer-value"><b id="days" data-time="days">00</b></span><span>일</span></span>
+            <span class="timer-cell"><span class="timer-value"><b id="hours" data-time="hours">00</b></span><span>시간</span></span>
+            <span class="timer-cell"><span class="timer-value"><b id="minutes" data-time="minutes">00</b></span><span>분</span></span>
+            <span class="timer-cell"><span class="timer-value"><b id="seconds" data-time="seconds">00</b></span><span>초</span></span>
           </div>
         </div>
-        <p class="event-started" id="event-started" role="status" hidden>송년의 밤이 시작됐습니다.</p>
-        <p class="event-started" id="event-thanks" role="status" hidden>동부동 자율방범대 송년의 밤에<br>함께해 주셔서 감사합니다.</p>
+        <p class="event-status" id="event-started" role="status" hidden>송년의 밤이 시작됐습니다.</p>
+        <p class="event-status" id="event-thanks" role="status" hidden>동부동 자율방범대 송년의 밤에<br>함께해 주셔서 감사합니다.</p>
       </div>
     </div>
   </header>
@@ -100,8 +100,8 @@
         <rect x="-9" y="-4.9" width="3.4" height="9.8" rx="1.4" fill="#53687b"></rect>
         <rect x="5" y="-5" width="4.1" height="10" rx="1.5" fill="#253d54"></rect>
         <rect x="-2.6" y="-6.1" width="5.6" height="12.2" rx="1.7" fill="#253b50"></rect>
-        <rect class="patrol-beacon-red" x="-1.8" y="-5.3" width="4" height="5" rx="1.2" fill="#9d263c"></rect>
-        <rect class="patrol-beacon-blue" x="-1.8" y="0.3" width="4" height="5" rx="1.2" fill="#183e9a"></rect>
+        <rect x="-1.8" y="-5.3" width="4" height="5" rx="1.2" fill="#9d263c"></rect>
+        <rect x="-1.8" y="0.3" width="4" height="5" rx="1.2" fill="#183e9a"></rect>
         <rect class="patrol-light-red" x="-1.8" y="-5.3" width="4" height="5" rx="1.2" fill="#ff7790"></rect>
         <rect class="patrol-light-blue" x="-1.8" y="0.3" width="4" height="5" rx="1.2" fill="#72b2ff"></rect>
         <path d="M12 -4v2.2 M12 1.8V4" stroke="#fae193" stroke-width="2" stroke-linecap="round"></path>
@@ -182,110 +182,176 @@
       <figcaption class="recap-caption" lang="en">A Year Together</figcaption>
     </figure>
 
-    <section class="section activities" id="photos" aria-labelledby="photos-title">
+    <section class="section" id="photos" aria-labelledby="photos-title">
       <div class="container photo-container">
         <h2 id="photos-title">올해의 활동</h2>
         <div class="photo-highlights">
           <figure class="photo photo-highlight" data-patrol-effect="photo">
-            <img src="photos/116383.webp" width="1280" height="960" loading="lazy" decoding="async" alt="영남대 시외버스정류장 인근을 도보 순찰하는 대원들">
+            <img src="photos/116383.webp"
+                 srcset="photos/832/116383.webp 832w, photos/116383.webp 1280w"
+                 sizes="min(90vw, 64rem)" width="1280" height="960" loading="lazy" decoding="async" alt="영남대 시외버스정류장 인근을 도보 순찰하는 대원들">
           </figure>
           <figure class="photo photo-highlight" data-patrol-effect="photo">
-            <img src="photos/116385.webp" width="1280" height="960" loading="lazy" decoding="async" alt="동부파출소 앞에서 합동순찰 현수막을 든 대원들과 경찰">
+            <img src="photos/116385.webp"
+                 srcset="photos/384/116385.webp 384w, photos/600/116385.webp 600w, photos/116385.webp 1280w"
+                 sizes="auto, min(45vw, 32rem)" width="1280" height="960" loading="lazy" decoding="async" alt="동부파출소 앞에서 합동순찰 현수막을 든 대원들과 경찰">
           </figure>
           <figure class="photo photo-highlight" data-patrol-effect="photo">
-            <img src="photos/1796230118102.webp" width="1280" height="960" loading="lazy" decoding="async" alt="한라산에서 무사고 순찰 결의 현수막을 든 대원들">
+            <img src="photos/1796230118102.webp"
+                 srcset="photos/384/1796230118102.webp 384w, photos/600/1796230118102.webp 600w, photos/1796230118102.webp 1280w"
+                 sizes="auto, min(45vw, 32rem)" width="1280" height="960" loading="lazy" decoding="async" alt="한라산에서 무사고 순찰 결의 현수막을 든 대원들">
           </figure>
         </div>
         <div class="photo-grid">
           <figure class="photo">
-            <img src="photos/116359.webp" width="1280" height="960" loading="lazy" decoding="async" alt="해 질 무렵 동네 인도를 따라 줄지어 걷는 대원들">
+            <img src="photos/116359.webp"
+                 srcset="photos/384/116359.webp 384w, photos/600/116359.webp 600w, photos/116359.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="해 질 무렵 동네 인도를 따라 줄지어 걷는 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116351.webp" width="960" height="1280" loading="lazy" decoding="async" alt="사동성당네거리에서 순찰차 앞에 선 대원들">
+            <img src="photos/116351.webp"
+                 srcset="photos/384/116351.webp 384w, photos/600/116351.webp 600w, photos/116351.webp 960w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="960" height="1280" loading="lazy" decoding="async" alt="사동성당네거리에서 순찰차 앞에 선 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116352.webp" width="1280" height="960" loading="lazy" decoding="async" alt="동부파출소 앞에서 합동순찰 현수막을 든 대원들과 경찰">
+            <img src="photos/116352.webp"
+                 srcset="photos/384/116352.webp 384w, photos/600/116352.webp 600w, photos/116352.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="동부파출소 앞에서 합동순찰 현수막을 든 대원들과 경찰">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116360.webp" width="1280" height="960" loading="lazy" decoding="async" alt="대학로에서 함께 기념사진을 남긴 대원들">
+            <img src="photos/116360.webp"
+                 srcset="photos/384/116360.webp 384w, photos/600/116360.webp 600w, photos/116360.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="대학로에서 함께 기념사진을 남긴 대원들">
           </figure>
           <figure class="photo">
-            <img src="photos/116365.webp" width="1280" height="960" loading="lazy" decoding="async" alt="사동 우방아파트 후문에서 순찰차에 탑승한 대원들">
+            <img src="photos/116365.webp"
+                 srcset="photos/384/116365.webp 384w, photos/600/116365.webp 600w, photos/116365.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="사동 우방아파트 후문에서 순찰차에 탑승한 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116364.webp" width="1280" height="960" loading="lazy" decoding="async" alt="경산시 사동에서 합동순찰 현수막을 들고 모인 대원들">
+            <img src="photos/116364.webp"
+                 srcset="photos/384/116364.webp 384w, photos/600/116364.webp 600w, photos/116364.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="경산시 사동에서 합동순찰 현수막을 들고 모인 대원들">
           </figure>
           <figure class="photo photo-wide photo-close-up" data-patrol-effect="photo">
-            <img src="photos/1796243084877.webp" width="1280" height="960" loading="lazy" decoding="async" alt="한낮에 야외에서 함께 주먹을 든 대원들">
+            <img src="photos/1796243084877.webp"
+                 srcset="photos/832/1796243084877.webp 832w, photos/1796243084877.webp 1280w"
+                 sizes="min(114vw, 81rem)" width="1280" height="960" loading="lazy" decoding="async" alt="한낮에 야외에서 함께 주먹을 든 대원들">
           </figure>
           <figure class="photo">
-            <img src="photos/116367.webp" width="1280" height="960" loading="lazy" decoding="async" alt="남방동 도로변에 늘어선 순찰차와 대원들">
+            <img src="photos/116367.webp"
+                 srcset="photos/600/116367.webp 600w, photos/116367.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="남방동 도로변에 늘어선 순찰차와 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116366.webp" width="1280" height="960" loading="lazy" decoding="async" alt="남방동 도로변에서 한데 모인 대원들">
+            <img src="photos/116366.webp"
+                 srcset="photos/384/116366.webp 384w, photos/600/116366.webp 600w, photos/116366.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="남방동 도로변에서 한데 모인 대원들">
           </figure>
           <figure class="photo">
-            <img src="photos/116368.webp" width="1280" height="960" loading="lazy" decoding="async" alt="내동에서 경광봉을 들고 도보 순찰에 나선 대원들">
+            <img src="photos/116368.webp"
+                 srcset="photos/384/116368.webp 384w, photos/600/116368.webp 600w, photos/116368.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="내동에서 경광봉을 들고 도보 순찰에 나선 대원들">
           </figure>
           <figure class="photo">
-            <img src="photos/116369.webp" width="1280" height="960" loading="lazy" decoding="async" alt="상방동 장산로 교차로에서 함께 순찰 중인 경찰과 대원들">
+            <img src="photos/116369.webp"
+                 srcset="photos/384/116369.webp 384w, photos/600/116369.webp 600w, photos/116369.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="상방동 장산로 교차로에서 함께 순찰 중인 경찰과 대원들">
           </figure>
           <figure class="photo">
-            <img src="photos/116370.webp" width="1280" height="960" loading="lazy" decoding="async" alt="사동에서 경광봉 불빛으로 종이를 살펴보는 대원">
+            <img src="photos/116370.webp"
+                 srcset="photos/384/116370.webp 384w, photos/600/116370.webp 600w, photos/116370.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="사동에서 경광봉 불빛으로 종이를 살펴보는 대원">
           </figure>
           <figure class="photo">
-            <img src="photos/116378.webp" width="1280" height="960" loading="lazy" decoding="async" alt="늦가을 밤 정자에 모인 대원들">
+            <img src="photos/116378.webp"
+                 srcset="photos/384/116378.webp 384w, photos/600/116378.webp 600w, photos/116378.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="늦가을 밤 정자에 모인 대원들">
           </figure>
           <figure class="photo photo-wide" data-patrol-effect="photo">
-            <img src="photos/281.webp" width="1280" height="853" loading="lazy" decoding="async" alt="11·12대 대장 이·취임식에서 촬영한 동부동 자율방범대 단체사진">
+            <img src="photos/281.webp"
+                 srcset="photos/832/281.webp 832w, photos/281.webp 1280w"
+                 sizes="min(90vw, 64rem)" width="1280" height="853" loading="lazy" decoding="async" alt="11·12대 대장 이·취임식에서 촬영한 동부동 자율방범대 단체사진">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116379.webp" width="1280" height="960" loading="lazy" decoding="async" alt="실내에 모여 함께 사진을 찍은 대원들">
+            <img src="photos/116379.webp"
+                 srcset="photos/384/116379.webp 384w, photos/600/116379.webp 600w, photos/116379.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="실내에 모여 함께 사진을 찍은 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116377.webp" width="1280" height="960" loading="lazy" decoding="async" alt="초소에서 순찰복 차림으로 찍은 기념사진">
+            <img src="photos/116377.webp"
+                 srcset="photos/384/116377.webp 384w, photos/600/116377.webp 600w, photos/116377.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="초소에서 순찰복 차림으로 찍은 기념사진">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116381.webp" width="1280" height="960" loading="lazy" decoding="async" alt="초소 앞에서 순찰차와 함께 찍은 야간 기념사진">
+            <img src="photos/116381.webp"
+                 srcset="photos/384/116381.webp 384w, photos/600/116381.webp 600w, photos/116381.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="초소 앞에서 순찰차와 함께 찍은 야간 기념사진">
           </figure>
           <figure class="photo">
-            <img src="photos/116382.webp" width="1280" height="960" loading="lazy" decoding="async" alt="야간에 정자와 운동 시설 주변을 살피는 대원들">
+            <img src="photos/116382.webp"
+                 srcset="photos/384/116382.webp 384w, photos/600/116382.webp 600w, photos/116382.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="야간에 정자와 운동 시설 주변을 살피는 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116384.webp" width="1280" height="960" loading="lazy" decoding="async" alt="도보 순찰을 마치고 주먹을 들어 보이는 대원들">
+            <img src="photos/116384.webp"
+                 srcset="photos/384/116384.webp 384w, photos/600/116384.webp 600w, photos/116384.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="도보 순찰을 마치고 주먹을 들어 보이는 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116386.webp" width="1280" height="960" loading="lazy" decoding="async" alt="공원에서 합동순찰 현수막을 든 대원들과 경찰">
+            <img src="photos/116386.webp"
+                 srcset="photos/384/116386.webp 384w, photos/600/116386.webp 600w, photos/116386.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="공원에서 합동순찰 현수막을 든 대원들과 경찰">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116387.webp" width="1280" height="960" loading="lazy" decoding="async" alt="저녁에 초소 앞에 모여 찍은 단체사진">
+            <img src="photos/116387.webp"
+                 srcset="photos/384/116387.webp 384w, photos/600/116387.webp 600w, photos/116387.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="저녁에 초소 앞에 모여 찍은 단체사진">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116390.webp" width="1280" height="960" loading="lazy" decoding="async" alt="사동성당네거리에서 경광봉을 들고 모인 대원들">
+            <img src="photos/116390.webp"
+                 srcset="photos/384/116390.webp 384w, photos/600/116390.webp 600w, photos/116390.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="사동성당네거리에서 경광봉을 들고 모인 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116391.webp" width="1280" height="960" loading="lazy" decoding="async" alt="작은 초소 안에 모인 순찰복 차림의 대원들">
+            <img src="photos/116391.webp"
+                 srcset="photos/384/116391.webp 384w, photos/600/116391.webp 600w, photos/116391.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="작은 초소 안에 모인 순찰복 차림의 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116392.webp" width="960" height="1280" loading="lazy" decoding="async" alt="야간에 초소와 순찰차 앞에서 찍은 사진">
+            <img src="photos/116392.webp"
+                 srcset="photos/384/116392.webp 384w, photos/600/116392.webp 600w, photos/116392.webp 960w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="960" height="1280" loading="lazy" decoding="async" alt="야간에 초소와 순찰차 앞에서 찍은 사진">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/116393.webp" width="1280" height="960" loading="lazy" decoding="async" alt="호숫가에서 모자를 쓰고 함께 찍은 대원들">
+            <img src="photos/116393.webp"
+                 srcset="photos/384/116393.webp 384w, photos/600/116393.webp 600w, photos/116393.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="호숫가에서 모자를 쓰고 함께 찍은 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/1796243068912.webp" width="1280" height="960" loading="lazy" decoding="async" alt="모자와 순찰복 차림으로 야외에서 찍은 대원들">
+            <img src="photos/1796243068912.webp"
+                 srcset="photos/384/1796243068912.webp 384w, photos/600/1796243068912.webp 600w, photos/1796243068912.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="모자와 순찰복 차림으로 야외에서 찍은 대원들">
           </figure>
           <figure class="photo photo-wide" data-patrol-effect="photo">
-            <img src="photos/1796230046059.webp" width="1280" height="960" loading="lazy" decoding="async" alt="초소에 둘러서서 박수를 치는 대원들">
+            <img src="photos/1796230046059.webp"
+                 srcset="photos/832/1796230046059.webp 832w, photos/1796230046059.webp 1280w"
+                 sizes="min(90vw, 64rem)" width="1280" height="960" loading="lazy" decoding="async" alt="초소에 둘러서서 박수를 치는 대원들">
           </figure>
           <figure class="photo">
-            <img src="photos/1796243076117.webp" width="1280" height="960" loading="lazy" decoding="async" alt="야외 행사 현장에서 대화하는 대원들">
+            <img src="photos/1796243076117.webp"
+                 srcset="photos/384/1796243076117.webp 384w, photos/600/1796243076117.webp 600w, photos/1796243076117.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="야외 행사 현장에서 대화하는 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/1796243068951.webp" width="1280" height="960" loading="lazy" decoding="async" alt="물가 산책로에서 경광봉을 든 대원들">
+            <img src="photos/1796243068951.webp"
+                 srcset="photos/384/1796243068951.webp 384w, photos/600/1796243068951.webp 600w, photos/1796243068951.webp 1280w"
+                 sizes="auto, (max-width: 47rem) 45vw, min(30vw, 21rem)" width="1280" height="960" loading="lazy" decoding="async" alt="물가 산책로에서 경광봉을 든 대원들">
           </figure>
           <figure class="photo" data-patrol-effect="photo">
-            <img src="photos/1796230178110.webp" width="1280" height="720" loading="lazy" decoding="async" alt="바닷가에서 밝게 포즈를 취하는 대원들">
+            <img src="photos/1796230178110.webp"
+                 srcset="photos/832/1796230178110.webp 832w, photos/1796230178110.webp 1280w"
+                 sizes="(max-width: 47rem) 90vw, min(30vw, 21rem)" width="1280" height="720" loading="lazy" decoding="async" alt="바닷가에서 밝게 포즈를 취하는 대원들">
           </figure>
         </div>
       </div>
@@ -294,7 +360,9 @@
     <section class="thanks" aria-labelledby="thanks-title">
       <div class="container thanks-content">
         <figure class="photo thanks-photo" data-patrol-effect="photo">
-          <img src="photos/1796230126838.webp" width="1280" height="960" loading="lazy" decoding="async" alt="단합야유회 출발 전 버스 앞에 모인 동부동 자율방범대원들">
+          <img src="photos/1796230126838.webp"
+                 srcset="photos/832/1796230126838.webp 832w, photos/1796230126838.webp 1280w"
+                 sizes="min(101vw, 58rem)" width="1280" height="960" loading="lazy" decoding="async" alt="단합야유회 출발 전 버스 앞에 모인 동부동 자율방범대원들">
         </figure>
         <div class="thanks-message" data-patrol-effect="ending">
           <span class="thanks-greeting" lang="en">Happy New Year</span>
@@ -307,34 +375,34 @@
       <div class="partners-window">
         <div class="partners-track">
           <ul class="partners-list">
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/changyong-hoki-sign.webp" width="1280" height="427" loading="lazy" decoding="async" alt=""></span><span>경북대석사<wbr>창용호키태권도</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/daejanggeum-sign.webp" width="1200" height="400" loading="lazy" decoding="async" alt=""></span><span>대장금</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/nurimaeul-sampung-sign.webp" width="1200" height="576" loading="lazy" decoding="async" alt=""></span><span>누리마을감자탕 삼풍점</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/gogo-sign.png" width="288" height="174" loading="lazy" decoding="async" alt=""></span><span>고고대리운전</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/wontong-sign.webp" width="1280" height="427" loading="lazy" decoding="async" alt=""></span><span>원통막국수</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/omigol-shop-sign.webp" width="1102" height="620" loading="lazy" decoding="async" alt=""></span><span>오미골오리</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/uju-sign.webp" width="1280" height="427" loading="lazy" decoding="async" alt=""></span><span>우주광고</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/mg.png" width="540" height="109" loading="lazy" decoding="async" alt=""></span><span>새마을금고<wbr>동경산지점</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/appa-sikhye.png" width="365" height="117" loading="lazy" decoding="async" alt=""></span><span>아빠식혜</span></li>
-            <li class="partner-sponsor"><span class="partner-mark partner-mark-dark"><img src="partner-assets/leean.png" width="359" height="225" loading="lazy" decoding="async" alt=""></span><span>리안법률사무소</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/changyong-hoki-sign-sm.webp" width="448" height="149" loading="lazy" decoding="async" alt=""></span><span>경북대석사<wbr>창용호키태권도</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/daejanggeum-sign-sm.webp" width="448" height="149" loading="lazy" decoding="async" alt=""></span><span>대장금</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/nurimaeul-sampung-sign-sm.webp" width="448" height="215" loading="lazy" decoding="async" alt=""></span><span>누리마을감자탕 삼풍점</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/gogo-sign-sm.webp" width="288" height="174" loading="lazy" decoding="async" alt=""></span><span>고고대리운전</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/wontong-sign-sm.webp" width="448" height="149" loading="lazy" decoding="async" alt=""></span><span>원통막국수</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/omigol-shop-sign-sm.webp" width="448" height="252" loading="lazy" decoding="async" alt=""></span><span>오미골오리</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/uju-sign-sm.webp" width="448" height="149" loading="lazy" decoding="async" alt=""></span><span>우주광고</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/mg-sm.webp" width="448" height="90" loading="lazy" decoding="async" alt=""></span><span>새마을금고<wbr>동경산지점</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/appa-sikhye-sm.webp" width="365" height="117" loading="lazy" decoding="async" alt=""></span><span>아빠식혜</span></li>
+            <li class="partner-sponsor"><span class="partner-mark partner-mark-dark"><img src="partner-assets/leean-sm.webp" width="359" height="225" loading="lazy" decoding="async" alt=""></span><span>리안법률사무소</span></li>
             <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/daewon.jpg" width="304" height="83" loading="lazy" decoding="async" alt=""></span><span>대원모터스</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/park-chae-a-sign.webp" width="1280" height="427" loading="lazy" decoding="async" alt=""></span><span>박채아 세무사 사무소</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/homemart.jpg" width="560" height="104" loading="lazy" decoding="async" alt=""></span><span>홈마트 맘모스점</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/chinatown.jpg" width="540" height="241" loading="lazy" decoding="async" alt=""></span><span>차이나타운</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/bobae.jpg" width="540" height="260" loading="lazy" decoding="async" alt=""></span><span>보배자동차상사</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/dungji-sign.webp" width="1200" height="400" loading="lazy" decoding="async" alt=""></span><span>둥지짬뽕</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/park-chae-a-sign-sm.webp" width="448" height="149" loading="lazy" decoding="async" alt=""></span><span>박채아 세무사 사무소</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/homemart-sm.webp" width="448" height="83" loading="lazy" decoding="async" alt=""></span><span>홈마트 맘모스점</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/chinatown-sm.webp" width="448" height="200" loading="lazy" decoding="async" alt=""></span><span>차이나타운</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/bobae-sm.webp" width="448" height="216" loading="lazy" decoding="async" alt=""></span><span>보배자동차상사</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/dungji-sign-sm.webp" width="448" height="149" loading="lazy" decoding="async" alt=""></span><span>둥지짬뽕</span></li>
             <li class="partner-sponsor partner-text-only"><span>(주)부건</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/modool-homecare.webp" width="1200" height="404" loading="lazy" decoding="async" alt=""></span><span>모두올홈케어</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/tirepro-gyeongsan.png" width="726" height="111" loading="lazy" decoding="async" alt=""></span><span>타이어프로 경산점</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/mirae-fire.webp" width="1200" height="400" loading="lazy" decoding="async" alt=""></span><span>미래소방</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/abryang-woori.webp" width="1200" height="400" loading="lazy" decoding="async" alt=""></span><span>압량우리정육점</span></li>
-            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/homemart-saegyeongsan.jpg" width="520" height="405" loading="lazy" decoding="async" alt=""></span><span>홈마트 새경산점</span></li>
-            <li><span class="partner-mark"><img src="logos/gyeongsan-city.png" width="380" height="169" alt=""></span><a href="https://www.gbgs.go.kr/open_content/ko/page.do?mnu_uid=2264" title="경산시 심벌마크 · 경산시 · 공공누리 제4유형" target="_blank" rel="noopener noreferrer">경산시청</a></li>
-            <li><span class="partner-mark partner-mark-wide"><img src="logos/gyeongsan-police.png" width="182" height="39" alt=""></span><span>경산경찰서</span></li>
-            <li><span class="partner-mark"><img src="logos/gyeongsan-volunteer.png" width="92" height="75" alt=""></span><span>경산시자원봉사센터</span></li>
-            <li><span class="partner-mark"><img src="logos/dongbudong.png" width="79" height="42" alt=""></span><span>동부동행정복지센터</span></li>
-            <li><span class="partner-mark"><img src="logos/gyeongsan-patrol.png" width="169" height="143" alt=""></span><span>경산시자율방범연합대</span></li>
-            <li><span class="partner-mark"><img src="logos/dongbu-patrol.webp" width="360" height="360" alt=""></span><span>동부동자율방범대</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/modool-homecare-sm.webp" width="448" height="151" loading="lazy" decoding="async" alt=""></span><span>모두올홈케어</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/tirepro-gyeongsan-sm.webp" width="448" height="68" loading="lazy" decoding="async" alt=""></span><span>타이어프로 경산점</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/mirae-fire-sm.webp" width="448" height="149" loading="lazy" decoding="async" alt=""></span><span>미래소방</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/abryang-woori-sm.webp" width="448" height="149" loading="lazy" decoding="async" alt=""></span><span>압량우리정육점</span></li>
+            <li class="partner-sponsor"><span class="partner-mark"><img src="partner-assets/homemart-saegyeongsan-sm.webp" width="448" height="349" loading="lazy" decoding="async" alt=""></span><span>홈마트 새경산점</span></li>
+            <li><span class="partner-mark"><img src="logos/gyeongsan-city.png" width="380" height="169" loading="lazy" decoding="async" alt=""></span><a href="https://www.gbgs.go.kr/open_content/ko/page.do?mnu_uid=2264" title="경산시 심벌마크 · 경산시 · 공공누리 제4유형" target="_blank" rel="noopener noreferrer">경산시청</a></li>
+            <li><span class="partner-mark partner-mark-wide"><img src="logos/gyeongsan-police.png" width="182" height="39" loading="lazy" decoding="async" alt=""></span><span>경산경찰서</span></li>
+            <li><span class="partner-mark"><img src="logos/gyeongsan-volunteer.png" width="92" height="75" loading="lazy" decoding="async" alt=""></span><span>경산시자원봉사센터</span></li>
+            <li><span class="partner-mark"><img src="logos/dongbudong.png" width="79" height="42" loading="lazy" decoding="async" alt=""></span><span>동부동행정복지센터</span></li>
+            <li><span class="partner-mark"><img src="logos/gyeongsan-patrol.png" width="169" height="143" loading="lazy" decoding="async" alt=""></span><span>경산시자율방범연합대</span></li>
+            <li><span class="partner-mark"><img src="logos/dongbu-patrol.webp" width="360" height="360" loading="lazy" decoding="async" alt=""></span><span>동부동자율방범대</span></li>
           </ul>
         </div>
       </div>
@@ -346,6 +414,7 @@
         if (location.hostname === 'yookeon.github.io') {
           const counter = document.getElementById('page-views');
           counter.onload = () => { counter.hidden = false; };
+          counter.onerror = () => { counter.hidden = true; };
           counter.src = counter.dataset.src;
         }
       </script>
@@ -354,7 +423,7 @@
 
   <aside class="countdown-dock" id="countdown-dock" aria-label="송년회 카운트다운" hidden>
     <div class="container dock-inner">
-      <p class="dock-label"><span class="dock-date">12월 22일 오후 7시</span><span class="dock-title">송년회까지</span></p>
+      <p class="dock-label"><span class="dock-date"></span><span class="dock-title">송년회까지</span></p>
       <div class="dock-clock" role="timer" aria-label="남은 시간" aria-live="off">
         <span><b data-time="days">00</b>일</span>
         <span class="dock-hms"><b data-time="hours">00</b><span class="visually-hidden">시간</span><span aria-hidden="true">:</span><b data-time="minutes">00</b><span class="visually-hidden">분</span><span aria-hidden="true">:</span><b data-time="seconds">00</b><span class="visually-hidden">초</span></span>
