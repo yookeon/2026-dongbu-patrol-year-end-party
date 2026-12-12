@@ -233,7 +233,7 @@ img { display: block; max-width: 100%; }
   padding-top: 1rem;
 }
 
-.countdown { padding-top: 0.72rem; }
+.countdown { container-type: inline-size; padding-top: 0.72rem; }
 
 .timer-label { margin-bottom: 0.4rem; font-size: clamp(1.12rem, 4.3vw, 1.37rem); font-weight: 750; color: #f5eee0; }
 
@@ -303,6 +303,7 @@ img { display: block; max-width: 100%; }
 }
 
 .patrol-program {
+  container-type: inline-size;
   --route-axis: 0.42rem;
   --route-gutter: 1.65rem;
   --bridge-size: clamp(4.5rem, 16vw, 5.75rem);
@@ -539,7 +540,7 @@ img { display: block; max-width: 100%; }
 .draw-prizes div:first-child dd { color: var(--accent); font-weight: 800; }
 .draw-extra { margin-top: 0.72rem; color: #f5ead4; font-size: 1rem; }
 
-.draw-ticket-stage { position: relative; isolation: isolate; display: grid; perspective: 62rem; }
+.draw-ticket-stage { position: relative; isolation: isolate; display: grid; perspective: 62rem; container-type: inline-size; }
 
 .draw-ticket {
   position: relative;
@@ -615,6 +616,15 @@ img { display: block; max-width: 100%; }
 }
 
 .draw-ticket-stub span { writing-mode: vertical-rl; letter-spacing: 0.07em; }
+
+/* Keep the decorative ticket proportional when the surrounding text is enlarged. */
+@container (max-width: 19rem) {
+  .draw-ticket-body { min-height: 49cqi; padding: 5cqi; gap: 2cqi; }
+  .draw-ticket-body span { font-size: 4.5cqi; }
+  .draw-ticket-body strong { font-size: 12cqi; }
+  .draw-ticket-body .draw-stamp { font-size: 4cqi; inset: auto 3cqi 4cqi auto; }
+  .draw-ticket-stub { min-width: 13cqi; font-size: 4.5cqi; }
+}
 
 .photo-container { width: min(100% - var(--gutter) * 2, 64rem); }
 .photo { min-width: 0; }
@@ -798,20 +808,18 @@ img { display: block; max-width: 100%; }
 @keyframes partners-flow { to { transform: translateX(-50%); } }
 
 .page-views {
-  display: flex;
-  justify-content: center;
-  margin-top: 0.5rem;
+  width: auto;
+  max-width: calc(100% - 2 * var(--gutter));
+  height: 1.75rem;
+  margin: 1rem auto 0;
+  object-fit: contain;
+  border-radius: 0.25rem;
 }
 
-.page-views a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.has-countdown-dock { padding-bottom: calc(4.3rem + env(safe-area-inset-bottom)); }
+.has-countdown-dock { padding-bottom: var(--dock-height, calc(4.3rem + env(safe-area-inset-bottom))); }
 
 .countdown-dock {
+  container-type: inline-size;
   position: fixed;
   z-index: 3;
   inset: auto 0 0;
@@ -896,7 +904,7 @@ img { display: block; max-width: 100%; }
   .wordmark img { width: 1.9rem; height: 1.9rem; }
   .nav-links a:not(:last-child) { display: none; }
   .hero-copy { padding-top: clamp(10.8rem, 49vw, 15.5rem); }
-  .hero h1 strong { font-size: clamp(3.78rem, 15vw, 6.7rem); }
+  .hero h1 strong { font-size: min(19vw, clamp(3.78rem, 15vw, 6.7rem)); }
   .event-date { gap: 0.2rem 0.7rem; }
   .date-primary { font-size: clamp(1.95rem, 7vw, 2.8rem); }
   .countdown, .event-started { margin-top: 1.12rem; }
@@ -932,15 +940,22 @@ img { display: block; max-width: 100%; }
   .site-nav { row-gap: 0; }
 }
 
-@media (max-width: 22rem) {
-  .has-countdown-dock { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+@container (max-width: 17rem) {
+  .timer { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 0.75rem; }
+  .schedule-list li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+}
 
+@container (max-width: 22rem) {
   .dock-inner {
     grid-template-areas:
       "clock clock"
       "label directions";
     row-gap: 0.625rem;
   }
+}
+
+@container (max-width: 11rem) {
+  .dock-inner { width: calc(100% - 1.2rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

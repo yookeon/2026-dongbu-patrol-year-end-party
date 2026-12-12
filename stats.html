@@ -59,7 +59,7 @@
       <tbody id="daily"></tbody>
     </table>
     <p class="updated">통계 반영 시각 <time id="updated"></time> (한국 시간)</p>
-    <p class="status" id="status" role="status"></p>
+    <p class="status" id="status" role="status">표시된 시각까지의 집계예요. 최신 조회수는 Hits 원본에서 확인할 수 있어요.</p>
     <p class="note">같은 사람이 초대장을 여러 번 열면 조회수가 늘어날 수 있어요.</p>
     <noscript>통계를 보려면 자바스크립트를 켜 주세요.</noscript>
     <nav aria-label="관련 링크">
@@ -68,7 +68,7 @@
     </nav>
   </main>
   <script type="application/json" id="initial-stats">
-    {"updatedAt":"2026-12-07T13:08:30Z","total":2,"weekly":2,"monthly":2,"days":[{"day":"2026-12-07","value":2}]}
+    {"updatedAt":"2026-12-12T16:52:43Z","total":5,"weekly":5,"monthly":5,"days":[{"day":"2026-12-07","value":3},{"day":"2026-12-10","value":2}]}
   </script>
   <script>
     const reference = JSON.parse(document.getElementById('initial-stats').textContent);
@@ -113,7 +113,6 @@
         if (!response.ok) throw new Error('stats unavailable');
         const stats = await response.json();
         if (Date.parse(stats.updatedAt) >= Date.parse(reference.updatedAt)) render(stats);
-        status.textContent = '약 한 시간 간격으로 새 집계를 확인해요.';
       } catch {
         status.textContent = '저장된 통계를 표시했어요. 최신 수치는 Hits 원본에서 확인할 수 있어요.';
       }

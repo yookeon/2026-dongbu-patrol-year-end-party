@@ -18,8 +18,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="남색 바탕에 금빛 리본을 넣은 2026 동부동 자율방범대 송년의 밤 초대장">
   <link rel="icon" href="logos/dongbu-patrol.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=hit-counter">
-  <script src="countdown.js?v=schedule-review" defer></script>
+  <link rel="stylesheet" href="styles.css?v=daily-views">
+  <script src="countdown.js?v=thanks-20261223" defer></script>
   <script src="patrol-route.js?v=patrol-continuous" defer></script>
   <script src="motion.js?v=staria-caption" defer></script>
 </head>
@@ -44,7 +44,7 @@
       </nav>
       <div class="hero-copy">
         <h1><span>2026 동부동 자율방범대</span> <strong>송년의 밤</strong></h1>
-        <time class="event-date" datetime="2026-12-22T19:00:00+09:00">
+        <time class="event-date" datetime="2026-12-22T19:00:00+09:00" data-thanks-at="2026-12-23T00:00:00+09:00">
           <span class="date-primary">12<span>월</span> 22<span>일</span></span>
           <span class="date-secondary">화요일 <strong>오후 7시</strong></span>
         </time>
@@ -68,6 +68,7 @@
           </div>
         </div>
         <p class="event-started" id="event-started" role="status" hidden>송년의 밤이 시작됐습니다.</p>
+        <p class="event-started" id="event-thanks" role="status" hidden>동부동 자율방범대 송년의 밤에<br>함께해 주셔서 감사합니다.</p>
       </div>
     </div>
   </header>
@@ -337,11 +338,17 @@
           </ul>
         </div>
       </div>
-      <div class="page-views">
-        <a href="stats.html" aria-label="초대장 누적 조회수와 날짜별 통계 보기">
-          <img src="https://hits.sh/yookeon.github.io/2026-dongbu-patrol-year-end-party.svg?label=VIEWS&amp;color=765621&amp;labelColor=101d2d" height="20" loading="eager" fetchpriority="low" referrerpolicy="no-referrer" alt="초대장 누적 조회수">
-        </a>
-      </div>
+      <img class="page-views" id="page-views" hidden alt="오늘 조회수 / 누적 조회수"
+           fetchpriority="low" referrerpolicy="no-referrer"
+           data-src="https://hits.sh/yookeon.github.io/2026-dongbu-patrol-year-end-party.svg?view=today-total&amp;label=TODAY%20%2F%20TOTAL&amp;style=flat-square&amp;labelColor=101d2d&amp;color=f4c776">
+      <script>
+        // Hits counts each image request, including previews and reloads.
+        if (location.hostname === 'yookeon.github.io') {
+          const counter = document.getElementById('page-views');
+          counter.onload = () => { counter.hidden = false; };
+          counter.src = counter.dataset.src;
+        }
+      </script>
     </div>
   </main>
 
